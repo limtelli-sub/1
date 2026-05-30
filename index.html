@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>약사고등학교 발표 도우미</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 메인 디스플레이 영역 -->
+        <main class="main-content">
+            <div class="presentation-header">
+                <h1>약사고등학교 발표 도우미</h1>
+            </div>
+
+            <!-- 타이머 영역 -->
+            <div class="timer-section" id="timerSection">
+                <div class="timer-display" id="timerDisplay">00:00</div>
+                <div class="timer-controls">
+                    <button class="btn btn-timer" onclick="startTimer(1)">1분</button>
+                    <button class="btn btn-timer" onclick="startTimer(3)">3분</button>
+                    <button class="btn btn-timer" onclick="startTimer(5)">5분</button>
+                    <button class="btn btn-timer btn-danger" onclick="stopTimer()">정지</button>
+                </div>
+            </div>
+
+            <!-- 랜덤 추첨 결과 영역 -->
+            <div class="draw-section">
+                <div class="draw-display" id="drawDisplay">
+                    대기중...
+                </div>
+                <button class="btn btn-primary btn-large" id="drawBtn" onclick="startDraw()">추첨하기</button>
+            </div>
+        </main>
+
+        <!-- 사이드바: 명단 입력 영역 -->
+        <aside class="sidebar">
+            <div class="input-group">
+                <label for="nameInput">명단 입력 (쉼표로 구분)</label>
+                <textarea id="nameInput" placeholder="예: 홍길동, 김철수, 이영희, 1번, 2번..."></textarea>
+            </div>
+            
+            <div class="options-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="excludeSelected" checked>
+                    <span class="custom-checkbox"></span>
+                    뽑힌 사람 제외하기
+                </label>
+            </div>
+            
+            <div class="stats-group">
+                <p>총 인원: <span id="totalCount">0</span>명</p>
+            </div>
+        </aside>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+:root {
+    --bg-dark: #0f172a;
+    --bg-panel: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --danger: #ef4444;
+    --danger-hover: #dc2626;
+    --accent: #10b981;
+    --border: #334155;
+    --font-main: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1400px;
+    height: 100vh;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 2rem;
+}
+
+/* 메인 영역 */
+.main-content {
+    background-color: var(--bg-panel);
+    border-radius: 24px;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+}
+
+.presentation-header h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    letter-spacing: -0.05em;
+}
+
+/* 타이머 */
+.timer-section {
+    text-align: center;
+    padding: 2rem;
+    background: rgba(15, 23, 42, 0.5);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+}
+
+.timer-section.alert {
+    animation: flashRed 1s infinite alternate;
+}
+
+@keyframes flashRed {
+    0% { background: rgba(15, 23, 42, 0.5); }
+    100% { background: rgba(239, 68, 68, 0.4); }
+}
+
+.timer-display {
+    font-size: 6rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.timer-controls {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+/* 추첨 영역 */
+.draw-section {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 3rem;
+}
+
+.draw-display {
+    font-size: 8rem;
+    font-weight: 800;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    word-break: break-word;
+    color: var(--accent);
+    text-shadow: 0 0 30px rgba(16, 185, 129, 0.4);
+    transition: all 0.1s;
+}
+
+.draw-display.rolling {
+    color: var(--text-primary);
+    transform: scale(1.1);
+    opacity: 0.8;
+    filter: blur(2px);
+    text-shadow: none;
+}
+
+.draw-display.winner {
+    animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    70% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* 사이드바 */
+.sidebar {
+    background-color: var(--bg-panel);
+    border-radius: 24px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border);
+}
+
+.input-group {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    color: var(--text-secondary);
+}
+
+#nameInput {
+    flex-grow: 1;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text-primary);
+    padding: 1rem;
+    font-family: inherit;
+    font-size: 1.1rem;
+    resize: none;
+    line-height: 1.6;
+    transition: border-color 0.2s;
+}
+
+#nameInput:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.options-group {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-size: 1.1rem;
+    user-select: none;
+}
+
+.checkbox-label input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.stats-group {
+    margin-top: 1rem;
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+#totalCount {
+    color: var(--text-primary);
+    font-weight: 800;
+    font-size: 1.2rem;
+}
+
+/* 버튼 스타일 */
+.btn {
+    border: none;
+    border-radius: 12px;
+    padding: 0.8rem 1.5rem;
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background-color: var(--border);
+    color: var(--text-primary);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.2);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn-primary {
+    background-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-danger {
+    background-color: var(--danger);
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: var(--danger-hover);
+}
+
+.btn-large {
+    width: 100%;
+    padding: 1.5rem;
+    font-size: 1.5rem;
+    border-radius: 16px;
+    margin-top: 2rem;
+    box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.4);
+}
+
+.btn-timer {
+    background-color: #334155;
+}
+
+.btn-timer:hover {
+    background-color: #475569;
+}
+
+/* 반응형 */
+@media (max-width: 1024px) {
+    .app-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 400px;
+        height: auto;
+        min-height: 100vh;
+        padding: 1rem;
+    }
+    
+    .draw-display {
+        font-size: 6rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .timer-display {
+        font-size: 4rem;
+    }
+    .draw-display {
+        font-size: 4rem;
+        height: 150px;
+    }
+    .timer-controls {
+        flex-wrap: wrap;
+    }
+    .main-content {
+        padding: 1.5rem;
+    }
+}
